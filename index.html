@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReNova Developments | Rekonštrukcie a Novostavby</title>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap)" rel="stylesheet">
+  <style>
+    /* --- Reset & Base --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      color: #333; 
+      line-height: 1.7; 
+      scroll-behavior: smooth; 
+      background: #f9f9f9;
+    }
+
+    /* --- Header --- */
+    header { 
+      background: #1a1a1a; 
+      position: fixed; 
+      top: 0; 
+      width: 100%; 
+      z-index: 1000; 
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    nav { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 1rem 5%; 
+      max-width: 1400px; 
+      margin: auto;
+    }
+    .logo { 
+      font-size: 1.6rem; 
+      font-weight: 700; 
+      color: #fff; 
+      letter-spacing: 2px;
+    }
+    .logo span { color: #f59e0b; }
+    .nav-links a { 
+      color: #fff; 
+      text-decoration: none; 
+      margin-left: 2rem; 
+      font-weight: 600; 
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #f59e0b; }
+
+    /* --- Hero --- */
+    .hero { 
+      height: 100vh; 
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+        url('[images.unsplash.com](https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80)') center/cover no-repeat fixed; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      text-align: center;
+      color: #fff;
+      padding: 0 2rem;
+    }
+    .hero h1 { 
+      font-size: 3.5rem; 
+      font-weight: 700; 
+      margin-bottom: 1rem; 
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .hero p { 
+      font-size: 1.3rem; 
+      max-width: 700px; 
+      margin-bottom: 2.5rem; 
+      opacity: 0.9;
+    }
+    .btn { 
+      background: #f59e0b; 
+      color: #000; 
+      padding: 1rem 2.5rem; 
+      border-radius: 50px; 
+      text-decoration: none; 
+      font-weight: 700; 
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .btn:hover { 
+      background: #fbbf24; 
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(245,158,11,0.3);
+    }
+
+    /* --- Sections --- */
+    section { 
+      padding: 6rem 5%; 
+      max-width: 1400px; 
+      margin: auto; 
+    }
+    .section-title { 
+      text-align: center; 
+      margin-bottom: 3rem; 
+    }
+    .section-title h2 { 
+      font-size: 2.5rem; 
+      color: #1a1a1a; 
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .section-title p { 
+      color: #666; 
+      font-size: 1.1rem; 
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #f59e0b;
+      margin: 1rem auto 0;
+    }
+
+    /* --- About --- */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    .about-text p { margin-bottom: 1rem; color: #555; }
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat h4 {
+      font-size: 2.5rem;
+      color: #f59e0b;
+      font-weight: 700;
+    }
+    .stat p { font-size: 0.9rem; color: #666; }
+
+    /* --- Services --- */
+    #services { background: #fff; }
+    .services-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 2rem; 
+    }
+    .service-card { 
+      background: #f9f9f9; 
+      padding: 2.5rem; 
+      border-radius: 10px; 
+      text-align: center;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .service-card:hover { 
+      border-color: #f59e0b;
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .service-icon { 
+      font-size: 3rem; 
+      margin-bottom: 1.5rem; 
+    }
+    .service-card h3 { 
+      color: #1a1a1a; 
+      margin-bottom: 1rem; 
+      font-size: 1.3rem;
+    }
+    .service-card p { color: #666; font-size: 0.95rem; }
+
+    /* --- Projects --- */
+    .projects-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 1.5rem; 
+    }
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .project-card img { 
+      width: 100%; 
+      height: 280px;
+      object-fit: cover; 
+      transition: transform 0.5s;
+    }
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+    .project-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: #fff;
+      padding: 2rem 1.5rem 1.5rem;
+      transform: translateY(100%);
+      transition: transform 0.4s;
+    }
+    .project-card:hover .project-overlay {
+      transform: translateY(0);
+    }
+    .project-overlay h4 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .project-overlay p { font-size: 0.9rem; opacity: 0.8; }
+
+    /* --- Testimonials --- */
+    #testimonials { background: #1a1a1a; color: #fff; }
+    #testimonials .section-title h2 { color: #fff; }
+    #testimonials .section-title p { color: #aaa; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: #2a2a2a;
+      padding: 2rem;
+      border-radius: 10px;
+      border-left: 4px solid #f59e0b;
+    }
+    .testimonial-card p { 
+      font-style: italic; 
+      margin-bottom: 1.5rem; 
+      color: #ddd;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .testimonial-author { 
+      font-weight: 700; 
+      color: #f59e0b; 
+    }
+
+    /* --- Contact --- */
+    #contact { background: #fff; }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .contact-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      color: #f59e0b;
+    }
+    .contact-item p { color: #555; }
+    .contact-item strong { color: #1a1a1a; display: block; margin-bottom: 0.3rem; }
+
+    form { display: grid; gap: 1rem; }
+    input, textarea { 
+      padding: 1rem; 
+      border: 2px solid #e5e5e5; 
+      border-radius: 8px; 
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus { 
+      outline: none;
+      border-color: #f59e0b; 
+    }
+    button { 
+      background: #1a1a1a; 
+      color: #fff; 
+      padding: 1rem 2rem; 
+      border: none; 
+      border-radius: 50px; 
+      cursor: pointer; 
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    button:hover { 
+      background: #f59e0b; 
+      color: #000;
+    }
+
+    /* --- Footer --- */
+    footer { 
+      text-align: center; 
+      background: #1a1a1a; 
+      color: #aaa; 
+      padding: 2rem; 
+    }
+    footer a { color: #f59e0b; text-decoration: none; }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      .about-content, .contact-wrapper { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Re<span>Nova</span></div>
+      <div class="nav-links">
+        <a href="#home">Domov</a>
+        <a href="#about">O nás</a>
+        <a href="#services">Služby</a>
+        <a href="#projects">Projekty</a>
+        <a href="#testimonials">Referencie</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Staviame Vaše Sny</h1>
+    <p>Profesionálne rekonštrukcie domov a novostavby na mieru. Kvalita, spoľahlivosť a moderný dizajn.</p>
+    <a href="#contact" class="btn">Nezáväzná Cenová Ponuka</a>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>O Našej Firme</h2>
+      <p>Viac ako 15 rokov skúseností v stavebníctve</p>
+    </div>
+    <div class="about-content">
+      <div class="about-img">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1581094794329-c8112e8f79d4?auto=format&fit=crop&w=800&q=80)" alt="Náš tím">
+      </div>
+      <div class="about-text">
+        <h3>Profesionálny Prístup k Vášmu Projektu</h3>
+        <p>ReNova Developments je stavebná spoločnosť špecializujúca sa na komplexné rekonštrukcie rodinných domov a výstavbu nových nehnuteľností.</p>
+        <p>Náš tím skúsených odborníkov zabezpečuje celý proces — od návrhu a plánovania, cez získanie povolení, až po finálnu realizáciu. Kladieme dôraz na kvalitu materiálov, precízne remeselné spracovanie a dodržiavanie termínov.</p>
+        <div class="stats">
+          <div class="stat">
+            <h4>250+</h4>
+            <p>Dokončených projektov</p>
+          </div>
+          <div class="stat">
+            <h4>15+</h4>
+            <p>Rokov skúseností</p>
+          </div>
+          <div class="stat">
+            <h4>100%</h4>
+            <p>Spokojných klientov</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Naše Služby</h2>
+      <p>Komplexné stavebné riešenia pre váš domov</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Rekonštrukcie Domov</h3>
+        <p>Kompletné prestavby, modernizácie interiérov a exteriérov. Premieňame staré domy na moderné bývanie.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Novostavby</h3>
+        <p>Výstavba rodinných domov na kľúč podľa vašich predstáv. Od základov až po strechu.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <h3>Projektovanie</h3>
+        <p>Architektonické návrhy, projektová dokumentácia a vybavenie stavebných povolení.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">♻️</div>
+        <h3>Energetické Úpravy</h3>
+        <p>Zatepľovanie, výmena okien, inštalácia tepelných čerpadiel a solárnych panelov.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-title">
+      <h2>Naše Projekty</h2>
+      <p>Pozrite si ukážky našej práce</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80)" alt="Moderný rodinný dom">
+        <div class="project-overlay">
+          <h4>Moderný Rodinný Dom</h4>
+          <p>Bratislava | Novostavba</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80)" alt="Rekonštrukcia interiéru">
+        <div class="project-overlay">
+          <h4>Kompletná Rekonštrukcia</h4>
+          <p>Košice | Rekonštrukcia</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80)" alt="Luxusná vila">
+        <div class="project-overlay">
+          <h4>Luxusná Vila s Bazénom</h4>
+          <p>Nitra | Novostavba</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-title">
+      <h2>Referencie</h2>
+      <p>Čo o nás hovoria naši klienti</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p>„ReNova nám postavila dom presne podľa našich predstáv. Profesionálny prístup, dodržané termíny a výborná kvalita práce. Vrelo odporúčame!"</p>
+        <span class="testimonial-author">— Martin a Jana K., Bratislava</span>
+      </div>
+      <div class="testimonial-card">
+        <p>„Rekonštrukcia nášho starého domu prebehla bez problémov. Tím bol vždy ochotný poradiť a výsledok prekonal naše očakávania."</p>
+        <span class="testimonial-author">— Peter N., Košice</span>
+      </div>
+      <div class="testimonial-card">
+        <p>„Spolupráca s ReNova bola od začiatku bezproblémová. Oceňujeme ich transparentnosť a férový prístup k cenám."</p>
+        <span class="testimonial-author">— Lucia M., Žilina</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Kontaktujte Nás</h2>
+      <p>Radi vám pripravíme nezáväznú cenovú ponuku</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Kontaktné Údaje</h3>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <p><strong>Adresa</strong>Hlavná 123, 831 01 Bratislava</p>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <p><strong>Telefón</strong>+421 900 123 456</p>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <p><strong>Email</strong>info@renovadevelopments.sk</p>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕐</span>
+          <p><strong>Pracovná Doba</strong>Po - Pi: 8:00 - 17:00</p>
+        </div>
+      </div>
+      <form>
+        <input type="text" placeholder="Vaše meno" required />
+        <input type="email" placeholder="Váš email" required />
+        <input type="tel" placeholder="Telefónne číslo" />
+        <textarea rows="5" placeholder="Opíšte váš projekt..."></textarea>
+        <button type="submit">Odoslať Správu</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 ReNova Developments | Všetky práva vyhradené | <a href="#contact">Kontakt</a></p>
+  </footer>
+
+</body>
+</html>
